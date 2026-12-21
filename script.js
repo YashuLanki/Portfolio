@@ -24,13 +24,14 @@ const PROJECTS = [
     live: null
   },
   {
-    title: "Resume Tools",
-    tags: ["JavaScript", "Claude Code", "Client-side PDF"],
+    title: "Bilingual Resume Builder",
+    tags: ["JavaScript", "HTML/CSS", "Client-side PDF"],
     bullets: [
-      "<strong>Bilingual Resume Builder:</strong> a free English/Marshallese resume builder for the Arizona Marshallese Community, with a guided form, ChatGPT-assisted writing help, and a one-click, one-page PDF export, all in the browser",
-      "<strong>Claude Resume Kit:</strong> my adapted copy of the open-source claude-resume-kit, a Claude Code skill kit that tailors resumes, CVs, and cover letters to each job posting from a verified knowledge base, with provenance flags and verb-discipline rules that block overclaiming"
+      "A free English/Marshallese resume builder for the Arizona Marshallese Community",
+      "Guided form with ChatGPT-assisted writing help",
+      "One-click, one-page PDF export, all in the browser"
     ],
-    github: "https://github.com/YashuLanki/Resume",
+    github: null,
     live: null
   },
   {
@@ -57,7 +58,7 @@ function renderProjects(){
       <h3>${p.title}</h3>
       <ul class="project-bullets">${p.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
       <div class="project-links">
-        <a href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>
+        ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
         ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : ""}
       </div>
     </article>
